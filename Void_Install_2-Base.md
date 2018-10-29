@@ -47,14 +47,19 @@ xorg-server-devel (for nvidia)
 gvim  
 xterm  
 nano  
-```  
+```
+
+**install microcode**
+```
+intel-ucode
+```
+
 **omnibus:**  
 ```
 xbps-install -S --repository=http://repo.voidlinux.eu/current -r /mnt base-system lvm2 cryptsetup grub-x86_64-efi dhclient inetutils-ifconfig NetworkManager network-manager-applet wireless_tools iw wpa_supplicant ntp ConsoleKit2 dbus gnome-icon-theme adwaita-icon-theme gnome-keyring polkit sudo thermald usbutils xinit xmessage xorg xorg-server xorg-server-devel gvim xterm nano  
 ```  
 
-**install**  
-    intel-ucode  
+**configure microcode**  
     ```
     vim /etc/dracut.conf.d/intel_ucode.conf
     early_microcode=yes
