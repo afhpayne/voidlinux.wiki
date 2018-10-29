@@ -133,7 +133,7 @@ cat /var/lib/dbus/machine-id
     
 **setup fstab**  
 ```
-echo `blkid /dev/[devices] >> /etc/fstab
+echo `blkid /dev/[devices]` >> /etc/fstab
 ```
 
 **dracut**  
@@ -150,7 +150,6 @@ hostonly=yes
 mkdir -p /boot/grub
 grub-mkconfig -o /boot/grub/grub.cfg
 grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id="Void Linux [GRUB]" --recheck
-
 vim /etc/default/grub
 ```
 
