@@ -19,22 +19,23 @@ vim /etc/ntp.conf
 ```
 
 **thermald**  
-```ln -s /etc/sv/thermald /var/service/
+```
+ln -s /etc/sv/thermald /var/service/
 ```
 
 **Add user:**  
 ```
-useradd -m -s /bin/bash -U -G wheel,users,audio,video,cdrom,input,network andrew
-passwd andrew
+useradd -m -s /bin/bash -U -G wheel,users,audio,video,cdrom,input,network user_name
+passwd user_name
 visudo:
     uncomment wheel
 
 reboot
 ```
 
-nmtui to get wifi  
+**nmtui to get wifi**  
 
-upower (for laptops)  
+**upower (for laptops)**  
 ```
 xbps-install -S upower
 ln -s /etc/sv/pulseaudio /var/service/
