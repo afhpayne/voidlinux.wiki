@@ -4,4 +4,4 @@
 
 [Part 2: Installing base system](https://github.com/afhpayne/voidlinux/wiki/Void_Install_2-Base.md)
 
-[Part 3: First Boot](https://github.com/afhpayne/voidlinux/wiki/Void_Install_3-First_Boot.md)
+[Part 3: First Boot](https://github.com/afhpayne/voidlinux/wiki/Void_Install_3-First_Boot)
