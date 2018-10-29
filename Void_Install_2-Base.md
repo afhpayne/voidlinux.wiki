@@ -2,53 +2,54 @@
 
 **SET TIME**
 
-**encrypt and partition install drive:**
-[Part 1](https://github.com/afhpayne/voidlinux/wiki/Void_Install_1-Partition)
-Also see [Arch Wiki](https://wiki.archlinux.org/index.php/Dm-crypt/Encrypting_an_entire_system#LVM_on_LUKS)
+**encrypt and partition install drive:**  
+[Part 1](https://github.com/afhpayne/voidlinux/wiki/Void_Install_1-Partition)  
+Also see [Arch Wiki](https://wiki.archlinux.org/index.php/Dm-crypt/Encrypting_an_entire_system#LVM_on_LUKS)  
 
-**install base system**
-xbps-install -S --repository=http://repo.voidlinux.eu/current -r /mnt
-	base-system
-	lvm2
-	cryptsetup
-	grub-x86_64-efi
-
-**install networking**
-	dhclient
-	inetutils-ifconfig
-	NetworkManager
-	network-manager-applet
-	wireless_tools
-	iw
-	wpa_supplicant
-	ntp
-	
-**install system tools**
-	ConsoleKit2
-	dbus
-	gnome-icon-theme
-	adwaita-icon-theme
-	gnome-keyring
-	polkit
-	sudo
-	thermald
-	usbutils
-	xinit
-	xmessage
-	xorg
-	xorg-server
-	xorg-server-devel (for nvidia)
-
-**install vital apps**
-	gvim
-	xterm
-	nano
-
-**omnibus:**
-xbps-install -S --repository=http://repo.voidlinux.eu/current -r /mnt base-system lvm2 cryptsetup grub-x86_64-efi dhclient inetutils-ifconfig NetworkManager network-manager-applet wireless_tools iw wpa_supplicant ntp ConsoleKit2 dbus gnome-icon-theme adwaita-icon-theme gnome-keyring polkit sudo thermald usbutils xinit xmessage xorg xorg-server xorg-server-devel gvim xterm nano
-
+**install base system**  
+xbps-install -S --repository=http://repo.voidlinux.eu/current -r /mnt  
+	base-system  
+	lvm2  
+	cryptsetup  
+	grub-x86_64-efi  
+  
+**install networking**  
+	dhclient  
+	inetutils-ifconfig  
+	NetworkManager  
+	network-manager-applet  
+	wireless_tools  
+	iw  
+	wpa_supplicant  
+	ntp  
+  	
+**install system tools**  
+	ConsoleKit2  
+	dbus  
+	gnome-icon-theme  
+	adwaita-icon-theme  
+	gnome-keyring  
+	polkit  
+	sudo  
+	thermald  
+	usbutils  
+	xinit  
+	xmessage  
+	xorg  
+	xorg-server  
+	xorg-server-devel (for nvidia)  
+  
+**install vital apps**  
+	gvim  
+	xterm  
+	nano  
+  
+**omnibus:**  
+xbps-install -S --repository=http://repo.voidlinux.eu/current -r /mnt base-system lvm2 cryptsetup grub-x86_64-efi dhclient inetutils-ifconfig NetworkManager network-manager-applet wireless_tools iw wpa_supplicant ntp ConsoleKit2 dbus gnome-icon-theme adwaita-icon-theme gnome-keyring polkit sudo thermald usbutils xinit xmessage xorg xorg-server xorg-server-devel gvim xterm nano  
+  
 **install**
-	intel-ucode
+    intel-ucode
+    
     ```
     vim /etc/dracut.conf.d/intel_ucode.conf
         early_microcode=yes
