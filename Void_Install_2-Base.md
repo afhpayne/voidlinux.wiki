@@ -57,25 +57,25 @@ xbps-install -S --repository=http://repo.voidlinux.eu/current -r /mnt base-syste
     intel-ucode  
     ```
     vim /etc/dracut.conf.d/intel_ucode.conf
-        early_microcode=yes
+    early_microcode=yes
     ```
     
 **chroot into new system**  
     ```
-    mkdir -p /mnt/dev
-    mkdir -p /mnt/proc
-    mkdir -p /mnt/sys
-    mount -t proc /proc /mnt/proc
-    mount --rbind /dev /mnt/dev
-    mount --rbind /sys /mnt/sys
-    chroot /mnt /bin/bash
+    mkdir -p /mnt/dev  
+    mkdir -p /mnt/proc  
+    mkdir -p /mnt/sys  
+    mount -t proc /proc /mnt/proc  
+    mount --rbind /dev /mnt/dev  
+    mount --rbind /sys /mnt/sys  
+    chroot /mnt /bin/bash  
     ```
     
 **setup new system**  
     ```
-    passwd root
-    chown root:root /
-    chmod 755 /
+    passwd root  
+    chown root:root /  
+    chmod 755 /  
     ```
     
 **hostname (e.g. void-sys)**  
@@ -85,25 +85,25 @@ xbps-install -S --repository=http://repo.voidlinux.eu/current -r /mnt base-syste
 
 **hosts file**  
     ```
-    vim /etc/hosts
+    vim /etc/hosts  
     127.0.1.1		HOSTNAME.localdomain		HOSTNAME
     ```
     
 **locale**  
     ```
-    vim /etc/default/libc-locales
+    vim /etc/default/libc-locales  
     uncomment en-utf8
     ```
 
 **rc.conf**  
     ```
-    vim /etc/rc.conf
-        # Set RTC to UTC or localtime.
-	HARDWARECLOCK="UTC"
-	# Set timezone, availables timezones at /usr/share/zoneinfo.
-	TIMEZONE="America/Los_Angeles"
-	# Keymap to load, see loadkeys(8).
-	KEYMAP="us"
+    vim /etc/rc.conf  
+        # Set RTC to UTC or localtime  
+	HARDWARECLOCK="UTC"  
+	# Set timezone, availables timezones at /usr/share/zoneinfo  
+	TIMEZONE="America/Los_Angeles"  
+	# Keymap to load, see loadkeys(8)  
+	KEYMAP="us"  
     ```
 
 **setup networking**  
@@ -111,7 +111,7 @@ Also see [Void Wiki](https://wiki.voidlinux.eu/Network_Configuration)
     ```
     vim /etc/polkit-1/rules.d/50-org.freedesktop.NetworkManager.rules
     ```
-- add:
+- add:  
     ```
     polkit.addRule(function(action, subject) {
       if (action.id.indexOf("org.freedesktop.NetworkManager.") == 0 && subject.isInGroup("network")) {
@@ -122,8 +122,7 @@ Also see [Void Wiki](https://wiki.voidlinux.eu/Network_Configuration)
     
 **set machine-id**  
     ```
-    dbus-uuidgen --ensure
-
+    dbus-uuidgen --ensure  
     cat /var/lib/dbus/machine-id
     ```
     
@@ -164,7 +163,7 @@ Also see [Void Wiki](https://wiki.voidlinux.eu/Network_Configuration)
 
 **Configure**  
     ```
-    xbps-reconfigure -f glibc-locales
-    ls /boot
-    xbps-reconfigure -f linux4.xx
+    xbps-reconfigure -f glibc-locales  
+    ls /boot  
+    xbps-reconfigure -f linux4.xx  
     ```
