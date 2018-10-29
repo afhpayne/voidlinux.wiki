@@ -8,7 +8,7 @@ Also see [Arch Wiki](https://wiki.archlinux.org/index.php/Dm-crypt/Encrypting_an
 
 **install base system**  
 xbps-install -S --repository=http://repo.voidlinux.eu/current -r /mnt  
-+ base-system  
+&nbsp base-system  
 	lvm2  
 	cryptsetup  
 	grub-x86_64-efi  
